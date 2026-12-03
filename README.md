@@ -44,8 +44,13 @@ return fnChart({
 })
 ```
 
-Executing this will give you data that matches [the latest Chart format used by the /api/chartFile API](https://nikochan.utcode.net/api#POST/chartFile/%7Bcid%7D), except that the `lua` field is missing.
-Please insert the `lua` field as shown below, using a regular expression to extract the content portion of the original code:
+Executing this will yield data that matches the latest Chart format used by the falling-nikochan's API, except that the `lua` field is missing.
+
+Encode this data in MessagePack and you can
+- Upload it to the server by sending [POST /api/chartFile](https://nikochan.utcode.net/api#POST/chartFile), or
+- Convert it into a playback data format (ChartSeqData) by sending [POST /api/seqPreview](https://nikochan.utcode.net/api#POST/seqPreview).
+
+If you want to open an uploaded chart later in the official editor, extract the content portion of the original code using a regular expression as shown below, insert it as a `lua` field, and then encode and POST the data.
 
 ```js
 {
